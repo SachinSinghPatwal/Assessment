@@ -27,7 +27,7 @@ src/
 │   │   ├── ContactForm.tsx        # Validated appointment & enquiry form
 │   │   └── ContactInfo.tsx        # Clinic address, hours, and social links
 │   ├── sections/
-│   │   ├── HeroSection.tsx        # Full-viewport hero with search bar & quick links
+│   │   ├── HeroSection.tsx        # Full-viewport hero with dissolve-clear search & links
 │   │   └── TestimonialsSection.tsx# Horizontal marquee patient testimonials
 │   ├── ui/
 │   │   ├── AnimatedSearchContainer.tsx # Elevated hero search wrapper
@@ -36,7 +36,7 @@ src/
 │   │   ├── PageTransition.tsx     # GSAP route transition wrapper
 │   │   └── StreamingText.tsx      # Word-by-word hero heading reveal
 │   ├── Footer.tsx                 # Global footer (light/dark adaptive)
-│   ├── Navbar.tsx                 # Sticky header with expanding search & theme toggle
+│   ├── Navbar.tsx                 # Sticky header with theme toggle & search (About/Contact)
 │   ├── SectionHeader.tsx          # Reusable section header
 │   ├── ServiceCard.tsx            # Reusable service card for Bento & list views
 │   └── TeamCard.tsx               # Reusable physiotherapist profile card
