@@ -20,6 +20,19 @@ function AppShell() {
   const { pathname, hash } = useLocation();
   const theme = useAppStore((state) => state.theme);
 
+  // Ensure Agentation toolbar is not hidden in localStorage
+  useEffect(() => {
+    try {
+      Object.keys(localStorage).forEach((key) => {
+        if (key.toLowerCase().includes("agentation")) {
+          localStorage.removeItem(key);
+        }
+      });
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
   // Sync Zustand theme state with <html> class
   useEffect(() => {
     const root = document.documentElement;

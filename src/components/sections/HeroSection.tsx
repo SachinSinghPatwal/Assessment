@@ -20,27 +20,6 @@ export function HeroSection() {
   const searchBoxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
-
-  useEffect(() => {
-    const el = searchBoxRef.current;
-    if (!el) return;
-
-    let cancelled = false;
-    let run: { cancel?: () => void } | undefined;
-
-    void document.fonts.ready.then(() => {
-      if (cancelled || !searchBoxRef.current) return;
-      run = generate(searchBoxRef.current, {
-        variant: "ui",
-        mode: "skeleton",
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      run?.cancel?.();
-    };
-  }, []);
   const [promptIndex, setPromptIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
 
@@ -62,6 +41,37 @@ export function HeroSection() {
 
     return () => clearInterval(typeTimer);
   }, [promptIndex, query, focused]);
+
+  useEffect(() => {
+    const el = searchBoxRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    let run: { cancel?: () => void } | undefined;
+
+    void document.fonts.ready.then(async () => {
+      if (cancelled || !searchBoxRef.current) return;
+      const instance = generate(searchBoxRef.current, {
+        variant: "ui",
+        mode: "skeleton",
+      });
+      run = instance;
+      try {
+        await instance.finished;
+      } finally {
+        if (searchBoxRef.current) {
+          searchBoxRef.current.style.opacity = "1";
+          searchBoxRef.current.style.clipPath = "";
+          searchBoxRef.current.style.filter = "";
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      run?.cancel?.();
+    };
+  }, []);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -99,23 +109,23 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center overflow-hidden border-b border-stone-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-950"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-white py-16 sm:py-20 dark:bg-zinc-950"
     >
       <BackgroundBeams />
-      <div className="relative mx-auto w-full max-w-4xl px-5 text-center sm:px-6 lg:px-8">
-        <h1 className="hero-reveal mb-8 text-5xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl lg:text-7xl lg:leading-[1.08] dark:text-white">
+      <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-6 lg:px-8">
+        <h1 className="hero-reveal mb-8 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-white">
           Restoring Movement,{" "}
           <span className="text-orange-600 dark:text-orange-500">Rebuilding Strength</span>
         </h1>
 
-        {/* Large Lovable-style Hero Search Bar with Agent Generation Reveal */}
-        <div ref={searchBoxRef} className="hero-reveal relative mx-auto mb-10 w-full max-w-3xl">
+        {/* Taller, narrower Hero Search Bar with Agent Generation Reveal */}
+        <div ref={searchBoxRef} className="relative mx-auto mb-6 w-full max-w-xl">
           <AnimatedSearchContainer>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center rounded-[14px] border border-stone-200/80 bg-white p-2 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
+              className="flex items-center rounded-2xl border border-stone-200 bg-white p-2.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
             >
-              <Search size={20} className="ml-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
+              <Search size={20} className="ml-3 shrink-0 text-orange-600 dark:text-orange-400" />
               <input
                 type="search"
                 value={query}
@@ -126,7 +136,7 @@ export function HeroSection() {
                   focused ? "Type to search sections..." : typedText || "Search treatments..."
                 }
                 aria-label="Search treatments or sections"
-                className="w-full bg-transparent px-3.5 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:py-3.5 sm:text-base dark:text-zinc-100"
+                className="w-full bg-transparent px-3.5 py-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:py-4 sm:text-base dark:text-zinc-100"
               />
               <button
                 type="submit"
@@ -168,34 +178,28 @@ export function HeroSection() {
           </ul>
         </div>
 
-        <div className="hero-reveal mb-10 flex flex-wrap items-center justify-center gap-3.5">
+        {/* Action & Trust Badges below search bar */}
+        <div className="hero-reveal flex flex-wrap items-center justify-center gap-2.5">
           <Link
             to="/contact?enquiry=appointment"
-            className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-6 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-zinc-800 active:scale-[0.96] dark:bg-orange-600 dark:hover:bg-orange-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-700 active:scale-[0.96]"
           >
-            <Calendar size={18} />
+            <Calendar size={13} />
             Book an Appointment
           </Link>
           <Link
             to="/about"
-            className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition-[border-color,color,transform] duration-150 ease-out hover:border-orange-500 hover:text-orange-600 active:scale-[0.96] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-orange-500"
+            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-orange-500 hover:text-orange-600 active:scale-[0.96] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
           >
             Explore Our Clinic
-            <ArrowRight size={18} />
+            <ArrowRight size={13} />
           </Link>
-        </div>
-
-        <div className="hero-reveal flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-stone-100 pt-6 text-sm font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 size={16} className="text-orange-600 dark:text-orange-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            <CheckCircle2 size={13} className="text-orange-600 dark:text-orange-400" />
             60-Min 1-on-1 Sessions
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 size={16} className="text-orange-600 dark:text-orange-500" />
-            Evidence-Based Care
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 size={16} className="text-orange-600 dark:text-orange-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            <CheckCircle2 size={13} className="text-orange-600 dark:text-orange-400" />
             Same-Week Assessments
           </span>
         </div>

@@ -19,7 +19,7 @@ interface FacilitiesSectionProps {
 
 export function FacilitiesSection({
   id = "facilities",
-  eyebrow = "Facilities & Infrastructure",
+  eyebrow = "",
   title = "Modern Clinical Spaces Designed for Healing",
   subtitle = "Our center pairs private, calming treatment suites with a full-scale biomechanical movement studio.",
 }: FacilitiesSectionProps) {
