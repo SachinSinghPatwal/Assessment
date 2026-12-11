@@ -10,9 +10,9 @@ export function ServiceCard({ service, detailed = false }: ServiceCardProps) {
       </p>
 
       {detailed && service.highlights.length > 0 && (
-        <ul className="mt-5 flex items-center gap-4 overflow-hidden whitespace-nowrap border-t border-stone-200 pt-4 dark:border-zinc-800">
+        <ul className="mt-5 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-stone-200 pt-4 dark:border-zinc-800">
           {service.highlights.slice(0, 2).map((item) => (
-            <li key={item} className="truncate text-xs text-zinc-600 dark:text-zinc-400">
+            <li key={item} className="min-w-0 truncate text-xs text-zinc-600 dark:text-zinc-400">
               &bull; {item}
             </li>
           ))}

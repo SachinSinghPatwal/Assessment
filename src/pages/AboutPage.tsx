@@ -36,7 +36,7 @@ export function AboutPage() {
       {/* Concise Bento Overview */}
       <section className="reveal-section flex min-h-[calc(100dvh-4rem)] items-center bg-white py-10 sm:py-12 dark:bg-zinc-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {/* Who We Are - Wide */}
             <CardSpotlight className="lg:col-span-2">
               <h2 className="mb-3 text-xl font-bold text-zinc-900 dark:text-white">Who We Are</h2>

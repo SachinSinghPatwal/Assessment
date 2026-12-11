@@ -42,13 +42,13 @@ export function HomePage() {
           <h2 className="mb-12 text-center text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-white">
             Physiotherapy &amp; Rehabilitation Services
           </h2>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.slice(0, 4).map((service, index) => {
               const isWide = index === 0 || index === 3;
               return (
                 <div
                   key={service.id}
-                  className={`transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1.5 ${
+                  className={`min-w-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1.5 ${
                     isWide ? "lg:col-span-2" : ""
                   }`}
                 >

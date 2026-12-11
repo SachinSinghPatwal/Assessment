@@ -3,7 +3,7 @@ import { CLINIC_INFO } from "../../data/clinicData";
 
 export function ContactInfo() {
   return (
-    <div className="space-y-5 lg:col-span-5">
+    <div className="min-w-0 space-y-5 lg:col-span-5">
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-4 text-lg font-bold text-zinc-900 dark:text-white">Clinic Details</h2>
         <div className="space-y-3.5 text-sm">

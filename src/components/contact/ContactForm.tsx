@@ -79,7 +79,7 @@ export function ContactForm() {
     "border-red-500 bg-red-50 text-zinc-900 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:bg-red-950/30 dark:text-zinc-100";
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-8 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900">
       <h2 className="mb-1.5 text-2xl font-bold text-zinc-900 dark:text-white">Book or Enquire</h2>
       <p className="mb-6 text-sm text-zinc-600 dark:text-zinc-400">
         We respond within one business day.
