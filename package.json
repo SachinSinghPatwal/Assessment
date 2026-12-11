@@ -40,9 +40,11 @@
   },
   "devEngines": {
     "packageManager": {
-      "name": "npm",
-      "version": "12.2.3",
-      "onFail": "download"
+      "name": "assigment",
+      "version": "0.0.0",
+      "packageManager": "npm@12.2.3",
+      "private": true,
+      "type": "module"
     }
   }
 }
