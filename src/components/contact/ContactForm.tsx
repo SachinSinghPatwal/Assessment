@@ -74,17 +74,15 @@ export function ContactForm() {
   const inputBaseClass =
     "w-full rounded-lg border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2";
   const inputNormalClass =
-    "border-slate-200 bg-white text-slate-900 focus:border-teal-500 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+    "border-stone-200 bg-white text-zinc-900 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100";
   const inputErrorClass =
-    "border-red-500 bg-red-50 text-slate-900 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:bg-red-950/30 dark:text-slate-100";
+    "border-red-500 bg-red-50 text-zinc-900 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:bg-red-950/30 dark:text-zinc-100";
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="mb-1.5 text-2xl font-bold text-slate-900 dark:text-white">
-        Send Us a Message or Book an Appointment
-      </h2>
-      <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">
-        Fill out the form below and our care coordinator will respond within one business day.
+    <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900">
+      <h2 className="mb-1.5 text-2xl font-bold text-zinc-900 dark:text-white">Book or Enquire</h2>
+      <p className="mb-6 text-sm text-zinc-600 dark:text-zinc-400">
+        We respond within one business day.
       </p>
 
       {submitted && (
@@ -105,33 +103,21 @@ export function ContactForm() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div>
-          <span className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <label
+            htmlFor="enquiryType"
+            className="mb-1.5 block text-sm font-semibold text-zinc-800 dark:text-zinc-200"
+          >
             Enquiry Type
-          </span>
-          <div className="flex flex-wrap gap-5">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-              <input
-                type="radio"
-                name="enquiryType"
-                value="appointment"
-                checked={values.enquiryType === "appointment"}
-                onChange={() => handleChange("enquiryType", "appointment")}
-                className="accent-teal-600"
-              />
-              Appointment Enquiry
-            </label>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-              <input
-                type="radio"
-                name="enquiryType"
-                value="general"
-                checked={values.enquiryType === "general"}
-                onChange={() => handleChange("enquiryType", "general")}
-                className="accent-teal-600"
-              />
-              General Question
-            </label>
-          </div>
+          </label>
+          <select
+            id="enquiryType"
+            value={values.enquiryType}
+            onChange={(e) => handleChange("enquiryType", e.target.value)}
+            className={`${inputBaseClass} ${inputNormalClass}`}
+          >
+            <option value="appointment">Appointment Enquiry</option>
+            <option value="general">General Question</option>
+          </select>
         </div>
 
         <div>
@@ -269,7 +255,7 @@ export function ContactForm() {
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-teal-600/25 transition hover:bg-teal-700"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
         >
           <Send size={17} />
           {values.enquiryType === "appointment" ? "Request Appointment" : "Send Message"}

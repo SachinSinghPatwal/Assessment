@@ -121,7 +121,7 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           {/* On-click expanding search icon (floating left so header never shifts) */}
           <div className="relative flex h-9 w-9 items-center justify-end">
             <div

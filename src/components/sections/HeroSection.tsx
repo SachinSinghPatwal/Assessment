@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
+import { X } from "lucide-react";
 import { SEARCHABLE_SECTIONS } from "../../data/clinicData";
 import { AnimatedSearchContainer } from "../ui/AnimatedSearchContainer";
 import { BackgroundBeams } from "../ui/BackgroundBeams";
@@ -94,7 +95,7 @@ export function HeroSection() {
         (item) =>
           item.label.toLowerCase().includes(query.toLowerCase()) ||
           item.category.toLowerCase().includes(query.toLowerCase()),
-      )
+      ).slice(0, 5)
     : [];
 
   const handleSearchSubmit = (e: FormEvent) => {
@@ -141,8 +142,18 @@ export function HeroSection() {
                   focused ? "Type to search sections..." : typedText || "Search treatments..."
                 }
                 aria-label="Search treatments or sections"
-                className="w-full bg-transparent px-2 py-2 pr-14 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
+                className="w-full bg-transparent px-2 py-2 pr-24 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-14 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-zinc-500 transition-colors duration-150 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:text-white"
+                >
+                  <X size={16} />
+                </button>
+              )}
               <button
                 type="submit"
                 aria-label="Search"
