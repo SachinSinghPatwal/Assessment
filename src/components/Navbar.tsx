@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Activity, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { CLINIC_INFO, SEARCHABLE_SECTIONS } from "../data/clinicData";
 import { useAppStore } from "../store/useAppStore";
@@ -12,6 +12,8 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -122,70 +124,72 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-6 md:flex">
-          {/* On-click expanding search icon (floating left so header never shifts) */}
-          <div className="relative flex h-9 w-9 items-center justify-end">
-            <div
-              className={`absolute right-0 flex h-9 items-center overflow-hidden rounded-lg border transition-all duration-250 ease-out ${
-                searchOpen
-                  ? "w-64 border-stone-200 bg-white px-2.5 dark:border-zinc-800 dark:bg-zinc-900"
-                  : "w-9 border-transparent bg-transparent"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={openSearch}
-                aria-label="Open section search"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-600 transition hover:text-orange-600 dark:text-zinc-300 dark:hover:text-orange-400"
+          {/* On-click expanding search icon (visible on About & Contact, hidden on Home) */}
+          {!isHome && (
+            <div className="relative flex h-9 w-9 items-center justify-end">
+              <div
+                className={`absolute right-0 flex h-9 items-center overflow-hidden rounded-lg border transition-all duration-250 ease-out ${
+                  searchOpen
+                    ? "w-64 border-stone-200 bg-white px-2.5 dark:border-zinc-800 dark:bg-zinc-900"
+                    : "w-9 border-transparent bg-transparent"
+                }`}
               >
-                <Search size={17} />
-              </button>
-              {searchOpen && (
-                <>
-                  <input
-                    ref={inputRef}
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search sections..."
-                    aria-label="Search website sections"
-                    className="w-full bg-transparent px-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery("");
-                      setSearchOpen(false);
-                    }}
-                    aria-label="Close search"
-                    className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
-                  >
-                    <X size={14} />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {searchOpen && filteredSections.length > 0 && (
-              <ul className="absolute top-full right-0 z-50 mt-2 max-h-64 w-72 overflow-y-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-                {filteredSections.map((item) => (
-                  <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={openSearch}
+                  aria-label="Open section search"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-600 transition hover:text-orange-600 dark:text-zinc-300 dark:hover:text-orange-400"
+                >
+                  <Search size={17} />
+                </button>
+                {searchOpen && (
+                  <>
+                    <input
+                      ref={inputRef}
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search sections..."
+                      aria-label="Search website sections"
+                      className="w-full bg-transparent px-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+                    />
                     <button
                       type="button"
-                      onMouseDown={() => handleSelectSection(item.to)}
-                      className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition hover:bg-orange-50 dark:hover:bg-zinc-800"
+                      onClick={() => {
+                        setQuery("");
+                        setSearchOpen(false);
+                      }}
+                      aria-label="Close search"
+                      className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
                     >
-                      <span className="font-semibold text-zinc-800 dark:text-zinc-100">
-                        {item.label}
-                      </span>
-                      <span className="text-[11px] text-orange-600 dark:text-orange-400">
-                        {item.category}
-                      </span>
+                      <X size={14} />
                     </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+                  </>
+                )}
+              </div>
+
+              {searchOpen && filteredSections.length > 0 && (
+                <ul className="absolute top-full right-0 z-50 mt-2 max-h-64 w-72 overflow-y-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+                  {filteredSections.map((item) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onMouseDown={() => handleSelectSection(item.to)}
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition hover:bg-orange-50 dark:hover:bg-zinc-800"
+                      >
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+                          {item.label}
+                        </span>
+                        <span className="text-[11px] text-orange-600 dark:text-orange-400">
+                          {item.category}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           <button
             type="button"

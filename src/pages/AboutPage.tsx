@@ -34,7 +34,7 @@ export function AboutPage() {
   return (
     <div ref={pageRef}>
       {/* Concise Bento Overview */}
-      <section className="reveal-section bg-white pt-8 pb-16 sm:pt-10 sm:pb-20 dark:bg-zinc-950">
+      <section className="reveal-section flex min-h-[calc(100dvh-4rem)] items-center bg-white py-10 sm:py-12 dark:bg-zinc-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {/* Who We Are - Wide */}

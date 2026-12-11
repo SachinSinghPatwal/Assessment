@@ -48,3 +48,70 @@ html.lenis body {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* Input clear with dissolve remix (adapted for hero search bar) */
+.p13-search {
+  position: relative;
+  overflow: hidden;
+}
+
+.p13-search.has-value .p13-search__input,
+.p13-search.is-clearing .p13-search__input {
+  -webkit-text-fill-color: transparent !important;
+}
+
+.p13-search__input::placeholder {
+  color: transparent;
+}
+
+.p13-search__text-mirror,
+.p13-search__fake-placeholder {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  padding: 0.5rem 6rem 0.5rem 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.p13-search__text-mirror {
+  opacity: 0;
+}
+
+.p13-search.has-value .p13-search__text-mirror,
+.p13-search.is-clearing .p13-search__text-mirror {
+  opacity: 1;
+}
+
+.p13-search.has-value .p13-search__fake-placeholder {
+  opacity: 0;
+}
+
+.p13-search__clear-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  mix-blend-mode: multiply;
+}
+
+html.dark .p13-search__clear-glow {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p13-search__text-mirror,
+  .p13-search__fake-placeholder {
+    transform: none !important;
+    filter: none !important;
+  }
+  .p13-search__clear-glow {
+    opacity: 0 !important;
+  }
+}

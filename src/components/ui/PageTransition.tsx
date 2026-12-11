@@ -3,7 +3,8 @@ import gsap from "gsap";
 import type { PageTransitionProps } from "../../types";
 
 /**
- * Smooth GSAP page transition wrapper triggered on route changes.
+ * Smooth GSAP page transition wrapper triggered on route changes
+ * between Home, About Us, and Contact Us.
  */
 export function PageTransition({ children, routeKey }: PageTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -12,15 +13,23 @@ export function PageTransition({ children, routeKey }: PageTransitionProps) {
     const el = containerRef.current;
     if (!el) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         el,
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "transform" },
+        { opacity: 0, y: 14, filter: "blur(4px)" },
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.4,
+          ease: "power3.out",
+          clearProps: "transform,filter",
+        },
       );
-    }, containerRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [routeKey]);
 
   return (
