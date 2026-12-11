@@ -1,35 +1,63 @@
-# React + TypeScript + Vite
+# VitaMove Physiotherapy & Rehabilitation Center
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, responsive frontend web application for **VitaMove Physiotherapy & Rehabilitation Center**, built with React, TypeScript, Tailwind CSS, GSAP, Lenis, and Zustand.
 
-Currently, two official plugins are available:
+## How to Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Install dependencies**
+   ```powershell
+   vp install
+   ```
+2. **Start the development server**
+   ```powershell
+   vp run dev
+   ```
+3. **Format, lint, type-check, and build for production**
+   ```powershell
+   vp check --fix
+   vp run build
+   ```
 
-## React Compiler
+## File Structure
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── components/
+│   ├── contact/
+│   │   ├── ContactForm.tsx        # Validated appointment & enquiry form
+│   │   └── ContactInfo.tsx        # Clinic address, hours, and social links
+│   ├── sections/
+│   │   ├── HeroSection.tsx        # Full-viewport hero with search bar & quick links
+│   │   └── TestimonialsSection.tsx# Horizontal marquee patient testimonials
+│   ├── ui/
+│   │   ├── AnimatedSearchContainer.tsx # Elevated hero search wrapper
+│   │   ├── BackgroundBeams.tsx    # Subtle architectural dot-grid background
+│   │   ├── CardSpotlight.tsx      # Double-bezel interactive spotlight card
+│   │   ├── PageTransition.tsx     # GSAP route transition wrapper
+│   │   └── StreamingText.tsx      # Word-by-word hero heading reveal
+│   ├── Footer.tsx                 # Global footer (light/dark adaptive)
+│   ├── Navbar.tsx                 # Sticky header with expanding search & theme toggle
+│   ├── SectionHeader.tsx          # Reusable section header
+│   ├── ServiceCard.tsx            # Reusable service card for Bento & list views
+│   └── TeamCard.tsx               # Reusable physiotherapist profile card
+├── data/
+│   └── clinicData.ts              # Centralized clinic info, services, team & reviews
+├── lib/transitions/               # UI generation runtime & styles
+├── pages/
+│   ├── HomePage.tsx               # Hero, 4-block Bento services, testimonials
+│   ├── AboutPage.tsx              # Concise Bento overview & clinical team
+│   └── ContactPage.tsx            # Contact form & clinic details
+├── store/
+│   └── useAppStore.ts             # Zustand store (theme & mobile menu state)
+├── types/
+│   └── index.ts                   # Centralized TypeScript interfaces
+├── App.tsx                        # Router, Lenis smooth scroll & theme sync
+├── index.css                      # Tailwind v4 setup & global scrollbar rules
+└── main.tsx                       # Application entry point
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Content Overview
+
+- **Home (`/`)**: Full-viewport hero with streaming headline, interactive section search bar, clickable quick-link badges, a 4-block Services Bento grid, and an animated patient testimonials marquee.
+- **About Us (`/about`)**: Concise Bento grid covering clinic background, mission & vision, why choose VitaMove, specializations & facilities, and the clinical team profiles.
+- **Contact Us (`/contact`)**: Validated appointment/enquiry form with dropdown selection, clinic address, phone, email, opening hours, and social media links.
