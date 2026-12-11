@@ -98,6 +98,27 @@
       "source": "jakubkrehel/skills",
       "sourceType": "github"
     },
+    "transitions-dev": {
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "computedHash": "3da9b87265d94b37fca852a836973be40e474dcf9b3063684dbc0282aed6080e",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-polish": {
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "computedHash": "37a0842bfb0d9778b9a01fdd83947749476a9549addc60b31c9b8bfe2b2d9aae",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-ui-generation": {
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "computedHash": "b289c2f1738174065bfd09118c5dfd4b82c0e6f6d948787c2e1576bf4a0a92fd",
+      "skillPath": "skills/transitions-ui-generation/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
     "upskill": {
       "commit": "db4bc36c5ad3689c880b638a9d97aefee2ce25d4",
       "computedHash": "4fbebf3823e52e1515645f560cad8ed16e3ad63fd8c741d771f1c5851f497cf7",

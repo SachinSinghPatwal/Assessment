@@ -5,6 +5,7 @@ import { ArrowRight, Calendar, CheckCircle2, Search } from "lucide-react";
 import { SEARCHABLE_SECTIONS } from "../../data/clinicData";
 import { AnimatedSearchContainer } from "../ui/AnimatedSearchContainer";
 import { BackgroundBeams } from "../ui/BackgroundBeams";
+import { generate } from "../../lib/transitions/ui-generation.js";
 
 const PROMPT_SUGGESTIONS = [
   "Search orthopedic & spine rehabilitation...",
@@ -16,8 +17,30 @@ const PROMPT_SUGGESTIONS = [
 export function HeroSection() {
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    const el = searchBoxRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    let run: { cancel?: () => void } | undefined;
+
+    void document.fonts.ready.then(() => {
+      if (cancelled || !searchBoxRef.current) return;
+      run = generate(searchBoxRef.current, {
+        variant: "ui",
+        mode: "skeleton",
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      run?.cancel?.();
+    };
+  }, []);
   const [promptIndex, setPromptIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
 
@@ -76,23 +99,23 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden border-b border-stone-200 bg-white py-20 sm:py-26 dark:border-zinc-800 dark:bg-zinc-950"
+      className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center overflow-hidden border-b border-stone-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-950"
     >
       <BackgroundBeams />
-      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-4xl px-5 text-center sm:px-6 lg:px-8">
         <h1 className="hero-reveal mb-8 text-5xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl lg:text-7xl lg:leading-[1.08] dark:text-white">
           Restoring Movement,{" "}
           <span className="text-orange-600 dark:text-orange-500">Rebuilding Strength</span>
         </h1>
 
-        {/* Large Aceternity-style Hero Search Bar with Typewriter Prompt */}
-        <div className="hero-reveal relative mx-auto mb-8 max-w-2xl">
+        {/* Large Lovable-style Hero Search Bar with Agent Generation Reveal */}
+        <div ref={searchBoxRef} className="hero-reveal relative mx-auto mb-10 w-full max-w-3xl">
           <AnimatedSearchContainer>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center rounded-[14px] border border-stone-200/80 bg-white p-1.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
+              className="flex items-center rounded-[14px] border border-stone-200/80 bg-white p-2 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
             >
-              <Search size={19} className="ml-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
+              <Search size={20} className="ml-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
               <input
                 type="search"
                 value={query}
@@ -103,11 +126,11 @@ export function HeroSection() {
                   focused ? "Type to search sections..." : typedText || "Search treatments..."
                 }
                 aria-label="Search treatments or sections"
-                className="w-full bg-transparent px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
+                className="w-full bg-transparent px-3.5 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:py-3.5 sm:text-base dark:text-zinc-100"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-orange-700 active:scale-[0.96]"
+                className="shrink-0 rounded-xl bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-orange-700 active:scale-[0.96] sm:px-6"
               >
                 Search
               </button>

@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Agentation } from "agentation";
 import Lenis from "lenis";
+import "./lib/transitions/ui-generation.css";
+import "./lib/transitions/text-image-generation.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Footer } from "./components/Footer";
