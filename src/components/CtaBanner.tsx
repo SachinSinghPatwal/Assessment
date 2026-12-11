@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar } from "lucide-react";
-
-interface CtaBannerProps {
-  title?: string;
-  description?: string;
-}
+import type { CtaBannerProps } from "../types";
 
 export function CtaBanner({
   title = "Ready to Move Without Pain?",

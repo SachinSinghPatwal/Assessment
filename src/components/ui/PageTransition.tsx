@@ -1,10 +1,6 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-
-interface PageTransitionProps {
-  children: ReactNode;
-  routeKey: string;
-}
+import type { PageTransitionProps } from "../../types";
 
 /**
  * Smooth GSAP page transition wrapper triggered on route changes.

@@ -1,9 +1,5 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
-
-interface CardSpotlightProps {
-  children: ReactNode;
-  className?: string;
-}
+import { useRef, useState, type MouseEvent } from "react";
+import type { CardSpotlightProps } from "../../types";
 
 /**
  * Aceternity-inspired interactive spotlight card that tracks cursor position

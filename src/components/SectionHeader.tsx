@@ -1,9 +1,4 @@
-interface SectionHeaderProps {
-  eyebrow: string;
-  title: string;
-  subtitle?: string;
-  align?: "center" | "left";
-}
+import type { SectionHeaderProps } from "../types";
 
 export function SectionHeader({ eyebrow, title, subtitle, align = "center" }: SectionHeaderProps) {
   return (

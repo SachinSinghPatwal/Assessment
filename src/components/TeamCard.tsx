@@ -1,9 +1,4 @@
-import type { Physiotherapist } from "../data/clinicData";
-
-interface TeamCardProps {
-  member: Physiotherapist;
-  showBio?: boolean;
-}
+import type { TeamCardProps } from "../types";
 
 export function TeamCard({ member, showBio = true }: TeamCardProps) {
   return (

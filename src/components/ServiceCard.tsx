@@ -8,7 +8,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import type { ServiceItem } from "../data/clinicData";
+import type { ServiceCardProps } from "../types";
 import { CardSpotlight } from "./ui/CardSpotlight";
 
 const ICON_MAP = {
@@ -19,11 +19,6 @@ const ICON_MAP = {
   Sparkles,
   Zap,
 };
-
-interface ServiceCardProps {
-  service: ServiceItem;
-  detailed?: boolean;
-}
 
 export function ServiceCard({ service, detailed = false }: ServiceCardProps) {
   const Icon = ICON_MAP[service.iconName];

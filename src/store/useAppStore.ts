@@ -1,15 +1,5 @@
 import { create } from "zustand";
-
-export type ThemeMode = "light" | "dark";
-
-interface AppState {
-  theme: ThemeMode;
-  mobileMenuOpen: boolean;
-  toggleTheme: () => void;
-  setTheme: (theme: ThemeMode) => void;
-  setMobileMenuOpen: (open: boolean) => void;
-  toggleMobileMenu: () => void;
-}
+import type { AppState } from "../types";
 
 export const useAppStore = create<AppState>((set) => ({
   theme: "light", // Default white theme
