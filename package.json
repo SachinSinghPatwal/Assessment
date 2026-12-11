@@ -37,14 +37,5 @@
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0"
-  },
-  "devEngines": {
-    "devEngines": {
-      "packageManager": {
-        "name": "npm",
-        "version": "11.21.3",
-        "onFail": "error"
-      }
-    }
   }
 }
