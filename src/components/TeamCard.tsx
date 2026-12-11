@@ -7,21 +7,23 @@ interface TeamCardProps {
 
 export function TeamCard({ member, showBio = true }: TeamCardProps) {
   return (
-    <article className="card team-card">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
       <img
         src={member.image}
         alt={`${member.name} — ${member.role}`}
-        className="team-image"
+        className="h-64 w-full object-cover object-top"
         loading="lazy"
       />
-      <div className="team-body">
-        <span className="team-role">{member.role}</span>
-        <h3 style={{ fontSize: "1.15rem", marginBottom: "0.3rem" }}>{member.name}</h3>
-        <p className="team-meta">
+      <div className="flex flex-1 flex-col p-6">
+        <span className="mb-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
+          {member.role}
+        </span>
+        <h3 className="mb-1 text-lg font-bold text-slate-900 dark:text-white">{member.name}</h3>
+        <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
           {member.qualifications} · {member.experience}
         </p>
         {showBio && (
-          <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)" }}>{member.bio}</p>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{member.bio}</p>
         )}
       </div>
     </article>

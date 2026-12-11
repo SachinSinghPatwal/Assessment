@@ -9,6 +9,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { ServiceItem } from "../data/clinicData";
+import { CardSpotlight } from "./ui/CardSpotlight";
 
 const ICON_MAP = {
   Activity,
@@ -28,73 +29,40 @@ export function ServiceCard({ service, detailed = false }: ServiceCardProps) {
   const Icon = ICON_MAP[service.iconName];
 
   return (
-    <article className="card" style={{ display: "flex", flexDirection: "column" }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: "0.5rem",
-        }}
-      >
-        <span className="icon-box" style={{ marginBottom: 0 }}>
+    <CardSpotlight className="flex h-full flex-col">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-400">
           <Icon size={22} />
         </span>
-        <span
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.35rem",
-            fontSize: "0.8rem",
-            fontWeight: 600,
-            color: "var(--color-text-muted)",
-            backgroundColor: "var(--color-bg-alt)",
-            padding: "0.3rem 0.65rem",
-            borderRadius: "var(--radius-full)",
-          }}
-        >
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
           <Clock size={13} />
           {service.duration}
         </span>
       </div>
 
-      <h3 style={{ fontSize: "1.2rem", margin: "0.85rem 0 0.5rem" }}>{service.title}</h3>
-      <p style={{ color: "var(--color-text-muted)", fontSize: "0.95rem", flex: 1 }}>
+      <h3 className="mt-5 mb-2 text-lg font-bold text-slate-900 dark:text-white">
+        {service.title}
+      </h3>
+      <p className="flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
         {detailed ? service.fullDescription : service.shortDescription}
       </p>
 
       {detailed && service.highlights.length > 0 && (
-        <ul
-          style={{
-            listStyle: "none",
-            marginTop: "1.15rem",
-            paddingTop: "1rem",
-            borderTop: "1px solid var(--color-border)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.5rem",
-          }}
-        >
+        <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
           {service.highlights.map((item) => (
             <li
               key={item}
-              style={{
-                display: "flex",
-                alignItems: "flex-start",
-                gap: "0.5rem",
-                fontSize: "0.88rem",
-                color: "var(--color-text)",
-              }}
+              className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
             >
               <CheckCircle2
-                size={16}
-                style={{ color: "var(--color-primary)", flexShrink: 0, marginTop: "2px" }}
+                size={15}
+                className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400"
               />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       )}
-    </article>
+    </CardSpotlight>
   );
 }
