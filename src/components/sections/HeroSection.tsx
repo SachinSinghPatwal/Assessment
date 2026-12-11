@@ -3,13 +3,42 @@ import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { ArrowRight, Calendar, CheckCircle2, Search } from "lucide-react";
 import { SEARCHABLE_SECTIONS } from "../../data/clinicData";
+import { AnimatedSearchContainer } from "../ui/AnimatedSearchContainer";
 import { BackgroundBeams } from "../ui/BackgroundBeams";
+
+const PROMPT_SUGGESTIONS = [
+  "Search orthopedic & spine rehabilitation...",
+  "Find sports injury & ACL specialists...",
+  "Explore dry needling & manual therapy...",
+  "Book a 60-minute 1-on-1 assessment...",
+];
 
 export function HeroSection() {
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+  const [promptIndex, setPromptIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    if (query || focused) return;
+    const target = PROMPT_SUGGESTIONS[promptIndex];
+    let charIdx = 0;
+
+    const typeTimer = setInterval(() => {
+      charIdx += 1;
+      setTypedText(target.slice(0, charIdx));
+      if (charIdx >= target.length) {
+        clearInterval(typeTimer);
+        setTimeout(() => {
+          setPromptIndex((prev) => (prev + 1) % PROMPT_SUGGESTIONS.length);
+        }, 1800);
+      }
+    }, 38);
+
+    return () => clearInterval(typeTimer);
+  }, [promptIndex, query, focused]);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -56,30 +85,34 @@ export function HeroSection() {
           <span className="text-orange-600 dark:text-orange-500">Rebuilding Strength</span>
         </h1>
 
-        {/* Large SaaS-style Hero Search Bar */}
+        {/* Large Aceternity-style Hero Search Bar with Typewriter Prompt */}
         <div className="hero-reveal relative mx-auto mb-8 max-w-2xl">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex items-center rounded-2xl border border-stone-200 bg-white p-1.5 shadow-lg shadow-stone-200/50 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none dark:focus-within:border-orange-500"
-          >
-            <Search size={19} className="ml-3.5 shrink-0 text-zinc-400" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setTimeout(() => setFocused(false), 150)}
-              placeholder="Search treatments, specialists, facilities, or sections..."
-              aria-label="Search treatments or sections"
-              className="w-full bg-transparent px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
-            />
-            <button
-              type="submit"
-              className="shrink-0 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-orange-700 active:scale-[0.96]"
+          <AnimatedSearchContainer>
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center rounded-[14px] border border-stone-200/80 bg-white p-1.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
             >
-              Search
-            </button>
-          </form>
+              <Search size={19} className="ml-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setTimeout(() => setFocused(false), 150)}
+                placeholder={
+                  focused ? "Type to search sections..." : typedText || "Search treatments..."
+                }
+                aria-label="Search treatments or sections"
+                className="w-full bg-transparent px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-orange-700 active:scale-[0.96]"
+              >
+                Search
+              </button>
+            </form>
+          </AnimatedSearchContainer>
 
           <ul
             aria-hidden={!(focused && results.length > 0)}

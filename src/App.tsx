@@ -77,7 +77,7 @@ function AppShell() {
         </PageTransition>
       </main>
       <Footer />
-      {import.meta.env.DEV && <Agentation />}
+      <Agentation />
     </div>
   );
 }
