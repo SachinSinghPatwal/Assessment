@@ -133,7 +133,7 @@ export function HeroSection() {
               className="relative flex min-h-[140px] items-start rounded-2xl border border-stone-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-zinc-400 focus-within:ring-4 focus-within:ring-zinc-900/5 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600"
             >
               <input
-                type="search"
+                type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setFocused(true)}
