@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Calendar, CheckCircle2, Search } from "lucide-react";
-import { CLINIC_INFO, SEARCHABLE_SECTIONS } from "../../data/clinicData";
-import { AsciiMotion } from "../ui/AsciiMotion";
+import { SEARCHABLE_SECTIONS } from "../../data/clinicData";
 import { BackgroundBeams } from "../ui/BackgroundBeams";
 
 export function HeroSection() {
@@ -30,20 +29,11 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-stone-200 bg-white py-20 sm:py-26 dark:border-zinc-800 dark:bg-zinc-950">
       <BackgroundBeams />
-      <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-6 lg:px-8">
-        <div className="hero-animate">
-          <AsciiMotion />
-        </div>
-
-        <h1 className="hero-animate mb-5 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
+      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
+        <h1 className="hero-animate mb-8 text-5xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl lg:text-7xl lg:leading-[1.08] dark:text-white">
           Restoring Movement,{" "}
           <span className="text-orange-600 dark:text-orange-500">Rebuilding Strength</span>
         </h1>
-        <p className="hero-animate mx-auto mb-8 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-          At {CLINIC_INFO.fullName}, our licensed physiotherapists combine hands-on manual therapy,
-          modern diagnostics, and 1-on-1 exercise rehabilitation to help you recover faster and move
-          pain-free.
-        </p>
 
         {/* Large SaaS-style Hero Search Bar */}
         <div className="hero-animate relative mx-auto mb-8 max-w-2xl">

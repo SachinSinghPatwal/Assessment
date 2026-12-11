@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Agentation } from "agentation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -76,6 +77,7 @@ function AppShell() {
         </PageTransition>
       </main>
       <Footer />
+      {import.meta.env.DEV && <Agentation />}
     </div>
   );
 }
