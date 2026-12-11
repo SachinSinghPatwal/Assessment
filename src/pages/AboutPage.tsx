@@ -1,39 +1,19 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  CheckCircle2,
-  Compass,
-  Dumbbell,
-  Eye,
-  HeartHandshake,
-  ShieldCheck,
-  Stethoscope,
-  Waves,
-} from "lucide-react";
+import { CheckCircle2, Compass, Eye, HeartHandshake } from "lucide-react";
 import { CtaBanner } from "../components/CtaBanner";
 import { SectionHeader } from "../components/SectionHeader";
 import { ServiceCard } from "../components/ServiceCard";
 import { TeamCard } from "../components/TeamCard";
-import { BackgroundBeams } from "../components/ui/BackgroundBeams";
+import { ApproachesSection } from "../components/sections/ApproachesSection";
+import { FacilitiesSection } from "../components/sections/FacilitiesSection";
 import { CardSpotlight } from "../components/ui/CardSpotlight";
-import {
-  APPROACHES,
-  CLINIC_INFO,
-  FACILITIES,
-  PHYSIOTHERAPISTS,
-  SERVICES,
-  WHY_CHOOSE_US,
-} from "../data/clinicData";
+import { PageBanner } from "../components/ui/PageBanner";
+import { StatsGrid } from "../components/ui/StatsGrid";
+import { CLINIC_INFO, PHYSIOTHERAPISTS, SERVICES, WHY_CHOOSE_US } from "../data/clinicData";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const FACILITY_ICONS = {
-  Dumbbell,
-  ShieldCheck,
-  Stethoscope,
-  Waves,
-};
 
 export function AboutPage() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -61,21 +41,12 @@ export function AboutPage() {
 
   return (
     <div ref={pageRef}>
-      {/* Page Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 py-16 text-center text-white sm:py-20">
-        <BackgroundBeams />
-        <div className="relative mx-auto max-w-3xl px-5 sm:px-6">
-          <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            About {CLINIC_INFO.name}
-          </h1>
-          <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
-            Over 14 years of clinical excellence in orthopedic, sports, and neurological
-            rehabilitation—built on 1-on-1 patient-centered care.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title={`About ${CLINIC_INFO.name}`}
+        description="Over 14 years of clinical excellence in orthopedic, sports, and neurological rehabilitation—built on 1-on-1 patient-centered care."
+      />
 
-      {/* Detailed Introduction & Experience - Centered, No Image */}
+      {/* Detailed Introduction & Experience */}
       <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-3xl px-5 text-center sm:px-6 lg:px-8">
           <SectionHeader
@@ -93,21 +64,7 @@ export function AboutPage() {
             orthopedic patients to individuals rebuilding balance and independence after
             neurological events.
           </p>
-          <div className="mx-auto grid max-w-lg grid-cols-2 gap-4">
-            {CLINIC_INFO.stats.slice(0, 2).map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="text-2xl font-extrabold text-teal-600 sm:text-3xl dark:text-teal-400">
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          <StatsGrid stats={CLINIC_INFO.stats.slice(0, 2)} columns={2} />
         </div>
       </section>
 
@@ -162,31 +119,12 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Treatment Methods & Rehabilitation Approaches */}
-      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Clinical Methodology"
-            title="Treatment Methods & Rehabilitation Approaches"
-            subtitle="Our structured four-phase framework ensures safe progression from pain relief to full functional resilience."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {APPROACHES.map((approach) => (
-              <CardSpotlight key={approach.id}>
-                <span className="text-xs font-bold tracking-wider text-teal-700 uppercase dark:text-teal-400">
-                  {approach.tag}
-                </span>
-                <h3 className="mt-2 mb-2 text-lg font-bold text-slate-900 dark:text-white">
-                  {approach.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {approach.description}
-                </p>
-              </CardSpotlight>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ApproachesSection
+        eyebrow="Clinical Methodology"
+        title="Treatment Methods & Rehabilitation Approaches"
+        subtitle="Our structured four-phase framework ensures safe progression from pain relief to full functional resilience."
+        columns={2}
+      />
 
       {/* Physiotherapist Profiles & Qualifications */}
       <section id="team" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
@@ -235,38 +173,16 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Facilities & Patient Care Approach */}
-      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Facilities & Care"
-            title="Equipment, Suites & Patient-First Environment"
-            subtitle="Purpose-built spaces that support both quiet manual therapy and active strength conditioning."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {FACILITIES.map((facility) => {
-              const Icon = FACILITY_ICONS[facility.iconName];
-              return (
-                <CardSpotlight key={facility.id}>
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-400">
-                      <Icon size={22} />
-                    </span>
-                    <div>
-                      <h3 className="mb-1.5 text-lg font-bold text-slate-900 dark:text-white">
-                        {facility.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        {facility.description}
-                      </p>
-                    </div>
-                  </div>
-                </CardSpotlight>
-              );
-            })}
-          </div>
+      <FacilitiesSection
+        eyebrow="Facilities & Care"
+        title="Equipment, Suites & Patient-First Environment"
+        subtitle="Purpose-built spaces that support both quiet manual therapy and active strength conditioning."
+      />
 
-          <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-teal-200 bg-white p-6 sm:flex-row sm:items-center dark:border-teal-900/60 dark:bg-teal-950/40">
+      {/* Patient Care Promise */}
+      <section className="bg-white pb-8 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start gap-4 rounded-2xl border border-teal-200 bg-white p-6 sm:flex-row sm:items-center dark:border-teal-900/60 dark:bg-teal-950/40">
             <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-900/70 dark:text-teal-300">
               <HeartHandshake size={24} />
             </span>
