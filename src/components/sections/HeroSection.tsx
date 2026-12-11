@@ -109,23 +109,23 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-white py-16 sm:py-20 dark:bg-zinc-950"
+      className="relative overflow-hidden bg-white pt-8 pb-16 sm:pt-12 sm:pb-20 dark:bg-zinc-950"
     >
       <BackgroundBeams />
       <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-6 lg:px-8">
         <h1 className="hero-reveal mb-8 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-white">
           Restoring Movement,{" "}
-          <span className="text-orange-600 dark:text-orange-500">Rebuilding Strength</span>
+          <span className="text-zinc-600 dark:text-zinc-400">Rebuilding Strength</span>
         </h1>
 
-        {/* Taller, narrower Hero Search Bar with Agent Generation Reveal */}
-        <div ref={searchBoxRef} className="relative mx-auto mb-6 w-full max-w-xl">
+        {/* Wider, taller Hero Search Bar with bottom-right small Search button */}
+        <div ref={searchBoxRef} className="relative mx-auto mt-4 mb-3 w-full max-w-3xl">
           <AnimatedSearchContainer>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center rounded-2xl border border-stone-200 bg-white p-2.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-orange-500"
+              className="relative flex min-h-[112px] items-start rounded-2xl border border-stone-200 bg-white p-3.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-zinc-400 focus-within:ring-4 focus-within:ring-zinc-900/5 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600"
             >
-              <Search size={20} className="ml-3 shrink-0 text-orange-600 dark:text-orange-400" />
+              <Search size={18} className="mt-2.5 ml-2 shrink-0 text-zinc-400" />
               <input
                 type="search"
                 value={query}
@@ -136,13 +136,30 @@ export function HeroSection() {
                   focused ? "Type to search sections..." : typedText || "Search treatments..."
                 }
                 aria-label="Search treatments or sections"
-                className="w-full bg-transparent px-3.5 py-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:py-4 sm:text-base dark:text-zinc-100"
+                className="w-full bg-transparent px-3.5 py-2 pr-14 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-orange-700 active:scale-[0.96] sm:px-6"
+                aria-label="Search"
+                className="group/btn absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-zinc-800 active:scale-[0.96] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
               >
-                Search
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  className="transition-transform duration-200 ease-out group-hover/btn:scale-110 group-hover/btn:-rotate-12"
+                >
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="m21 21-3.49-3.49m0 0A8.5 8.5 0 1 0 5.49 5.49a8.5 8.5 0 0 0 12.02 12.02Z"
+                    fill="none"
+                  />
+                </svg>
               </button>
             </form>
           </AnimatedSearchContainer>

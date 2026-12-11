@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeader } from "../components/SectionHeader";
 import { ServiceCard } from "../components/ServiceCard";
-import { FacilitiesSection } from "../components/sections/FacilitiesSection";
 import { HeroSection } from "../components/sections/HeroSection";
 import { TestimonialsSection } from "../components/sections/TestimonialsSection";
 import { StatsGrid } from "../components/ui/StatsGrid";
@@ -51,7 +50,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Services Overview - Bento Grid */}
+      {/* Services Overview - 4-Block Bento Grid */}
       <section id="services" className="reveal-section bg-white py-16 sm:py-20 dark:bg-zinc-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
@@ -60,7 +59,7 @@ export function HomePage() {
             subtitle="From acute sports injuries to post-surgical recovery, every treatment plan is tailored to your body and your goals."
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, index) => {
+            {SERVICES.slice(0, 4).map((service, index) => {
               const isWide = index === 0 || index === 3;
               return (
                 <div
@@ -77,7 +76,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <FacilitiesSection eyebrow="" />
       <TestimonialsSection />
     </div>
   );
