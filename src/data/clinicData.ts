@@ -1,51 +1,11 @@
-export interface ServiceItem {
-  id: string;
-  title: string;
-  shortDescription: string;
-  fullDescription: string;
-  duration: string;
-  iconName: "Activity" | "Bone" | "Brain" | "HeartPulse" | "Sparkles" | "Zap";
-  highlights: string[];
-}
-
-export interface ApproachItem {
-  id: string;
-  title: string;
-  description: string;
-  tag: string;
-}
-
-export interface Physiotherapist {
-  id: string;
-  name: string;
-  role: string;
-  qualifications: string;
-  experience: string;
-  specialization: string;
-  bio: string;
-  image: string;
-}
-
-export interface FacilityItem {
-  id: string;
-  title: string;
-  description: string;
-  iconName: "Dumbbell" | "ShieldCheck" | "Stethoscope" | "Waves";
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  condition: string;
-  quote: string;
-  rating: number;
-}
-
-export interface WhyChooseItem {
-  id: string;
-  title: string;
-  description: string;
-}
+import type {
+  ApproachItem,
+  FacilityItem,
+  Physiotherapist,
+  ServiceItem,
+  Testimonial,
+  WhyChooseItem,
+} from "../types";
 
 export const CLINIC_INFO = {
   name: "VitaMove",
@@ -275,6 +235,8 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "After my ACL surgery, I was terrified I would never run again. Marcus and the VitaMove team guided every milestone with patience and precision. Eight months later, I completed my first 10K.",
     rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
   },
   {
     id: "t2",
@@ -283,6 +245,8 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "I tried three clinics before finding Dr. Rostova. She actually listened, found the root hip mobility issue causing my back pain, and gave me a clear plan. I am completely pain-free.",
     rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
   },
   {
     id: "t3",
@@ -291,6 +255,8 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "The combination of manual therapy, dry needling, and progressive strength work made all the difference. The clinic feels calm, modern, and genuinely focused on recovery.",
     rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
   },
 ];
 
@@ -318,5 +284,38 @@ export const WHY_CHOOSE_US: WhyChooseItem[] = [
     title: "Transparent & Accessible Scheduling",
     description:
       "Early morning and Saturday appointments, direct insurance billing support, and clear treatment timelines.",
+  },
+];
+
+export const SEARCHABLE_SECTIONS = [
+  { id: "home-services", label: "Physiotherapy Services", category: "Home", to: "/#services" },
+  { id: "home-approaches", label: "Treatment Approaches", category: "Home", to: "/#approaches" },
+  { id: "home-experts", label: "Meet Our Experts", category: "Home", to: "/#experts" },
+  {
+    id: "home-facilities",
+    label: "Facilities & Infrastructure",
+    category: "Home",
+    to: "/#facilities",
+  },
+  {
+    id: "home-testimonials",
+    label: "Patient Testimonials",
+    category: "Home",
+    to: "/#testimonials",
+  },
+  { id: "about-mission", label: "Mission & Vision", category: "About Us", to: "/about#mission" },
+  {
+    id: "about-services",
+    label: "Detailed Treatment Programs",
+    category: "About Us",
+    to: "/about#services",
+  },
+  { id: "about-team", label: "Physiotherapist Profiles", category: "About Us", to: "/about#team" },
+  { id: "about-why", label: "Why Choose VitaMove", category: "About Us", to: "/about#why-us" },
+  {
+    id: "contact-form",
+    label: "Book an Appointment / Contact",
+    category: "Contact Us",
+    to: "/contact?enquiry=appointment",
   },
 ];

@@ -120,3 +120,26 @@ export interface PageTransitionProps {
   children: ReactNode;
   routeKey: string;
 }
+
+export interface PageBannerProps {
+  title: string;
+  description: string;
+}
+
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
+export interface StatsGridProps {
+  stats: StatItem[];
+  columns?: 2 | 4;
+}
+
+export interface ApproachesSectionProps {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  columns?: 2 | 4;
+}

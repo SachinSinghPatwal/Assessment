@@ -73,81 +73,58 @@ export function HomePage() {
 
   return (
     <div ref={pageRef}>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-white py-16 sm:py-22 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+      {/* Hero Section - Centered, Pure White Theme */}
+      <section className="relative overflow-hidden border-b border-slate-100 bg-white py-20 sm:py-28 dark:border-slate-900 dark:bg-slate-950">
         <BackgroundBeams />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-7">
-            <span className="hero-animate mb-4 inline-flex items-center gap-1.5 rounded-full bg-teal-100/80 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-950/80 dark:text-teal-300">
-              <Award size={14} />
-              Trusted Rehabilitation &amp; Sports Physio
-            </span>
-            <h1 className="hero-animate mb-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] dark:text-white">
-              Restoring Movement,{" "}
-              <span className="text-teal-600 dark:text-teal-400">Rebuilding Strength</span>
-            </h1>
-            <p className="hero-animate mb-8 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              At {CLINIC_INFO.fullName}, our licensed physiotherapists combine hands-on manual
-              therapy, modern diagnostics, and 1-on-1 exercise rehabilitation to help you recover
-              faster and move pain-free.
-            </p>
-            <div className="hero-animate mb-8 flex flex-wrap gap-3.5">
-              <Link
-                to="/contact?enquiry=appointment"
-                className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-teal-600/25 transition hover:bg-teal-700"
-              >
-                <Calendar size={18} />
-                Book an Appointment
-              </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400"
-              >
-                Explore Our Clinic
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-            <div className="hero-animate flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-medium text-slate-700 dark:border-slate-800 dark:text-slate-300">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
-                60-Min 1-on-1 Sessions
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
-                Evidence-Based Care
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
-                Same-Week Assessments
-              </span>
-            </div>
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-6 lg:px-8">
+          <span className="hero-animate mb-5 inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-950/80 dark:text-teal-300">
+            <Award size={14} />
+            Trusted Rehabilitation &amp; Sports Physio
+          </span>
+          <h1 className="hero-animate mb-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+            Restoring Movement,{" "}
+            <span className="text-teal-600 dark:text-teal-400">Rebuilding Strength</span>
+          </h1>
+          <p className="hero-animate mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            At {CLINIC_INFO.fullName}, our licensed physiotherapists combine hands-on manual
+            therapy, modern diagnostics, and 1-on-1 exercise rehabilitation to help you recover
+            faster and move pain-free.
+          </p>
+          <div className="hero-animate mb-10 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              to="/contact?enquiry=appointment"
+              className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-teal-600/20 transition hover:bg-teal-700"
+            >
+              <Calendar size={18} />
+              Book an Appointment
+            </Link>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400"
+            >
+              Explore Our Clinic
+              <ArrowRight size={18} />
+            </Link>
           </div>
-
-          <div className="hero-animate relative lg:col-span-5">
-            <img
-              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
-              alt="Physiotherapist guiding a patient through rehabilitation exercises"
-              className="h-80 w-full rounded-3xl object-cover shadow-xl sm:h-[420px]"
-            />
-            <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:absolute sm:-bottom-5 sm:-left-5 sm:mt-0 dark:border-slate-800 dark:bg-slate-900">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/50">
-                <Star size={20} fill="#f59e0b" color="#f59e0b" />
-              </span>
-              <div>
-                <strong className="block text-sm font-bold text-slate-900 dark:text-white">
-                  4.9 / 5 Patient Rating
-                </strong>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  12,000+ successful recoveries
-                </span>
-              </div>
-            </div>
+          <div className="hero-animate flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-100 pt-6 text-sm font-medium text-slate-700 dark:border-slate-800 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
+              60-Min 1-on-1 Sessions
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
+              Evidence-Based Care
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={16} className="text-teal-600 dark:text-teal-400" />
+              Same-Week Assessments
+            </span>
           </div>
         </div>
       </section>
 
       {/* Brief Introduction & Stats */}
-      <section className="reveal-section py-16 sm:py-20">
+      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Welcome to VitaMove"
@@ -173,7 +150,7 @@ export function HomePage() {
       </section>
 
       {/* Services Overview */}
-      <section className="reveal-section bg-slate-50 py-16 sm:py-20 dark:bg-slate-900/50">
+      <section id="services" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Services"
@@ -198,7 +175,7 @@ export function HomePage() {
       </section>
 
       {/* Treatment Approaches */}
-      <section className="reveal-section py-16 sm:py-20">
+      <section id="approaches" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Approach"
@@ -224,7 +201,7 @@ export function HomePage() {
       </section>
 
       {/* Meet Our Experts */}
-      <section className="reveal-section bg-slate-50 py-16 sm:py-20 dark:bg-slate-900/50">
+      <section id="experts" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Meet Our Experts"
@@ -249,7 +226,7 @@ export function HomePage() {
       </section>
 
       {/* Facilities Highlights */}
-      <section className="reveal-section py-16 sm:py-20">
+      <section id="facilities" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Facilities & Infrastructure"
@@ -281,8 +258,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Patient Testimonials */}
-      <section className="reveal-section bg-teal-50/60 py-16 sm:py-20 dark:bg-slate-900/70">
+      {/* Patient Testimonials - Only section with images */}
+      <section
+        id="testimonials"
+        className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950"
+      >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Patient Stories"
@@ -308,13 +288,21 @@ export function HomePage() {
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
-                <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
-                  <strong className="block text-sm font-bold text-slate-900 dark:text-white">
-                    {item.name}
-                  </strong>
-                  <span className="text-xs font-medium text-teal-700 dark:text-teal-400">
-                    {item.condition}
-                  </span>
+                <div className="flex items-center gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+                  <img
+                    src={item.avatar}
+                    alt={item.name}
+                    className="h-11 w-11 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <strong className="block text-sm font-bold text-slate-900 dark:text-white">
+                      {item.name}
+                    </strong>
+                    <span className="text-xs font-medium text-teal-700 dark:text-teal-400">
+                      {item.condition}
+                    </span>
+                  </div>
                 </div>
               </article>
             ))}

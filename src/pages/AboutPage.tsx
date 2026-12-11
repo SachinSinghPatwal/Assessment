@@ -75,55 +75,44 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Detailed Introduction & Experience */}
-      <section className="reveal-section py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <SectionHeader
-              eyebrow="Who We Are"
-              title="A Multidisciplinary Center Dedicated to Lasting Recovery"
-              align="left"
-            />
-            <p className="mb-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Founded in 2012, {CLINIC_INFO.fullName} was created to replace rushed, high-volume
-              clinic visits with thoughtful, evidence-based rehabilitation. We believe every patient
-              deserves unhurried time with a senior clinician who listens, measures progress
-              objectively, and adapts care at every stage.
-            </p>
-            <p className="mb-8 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Our team has guided more than 12,000 patients—from weekend runners and post-operative
-              orthopedic patients to individuals rebuilding balance and independence after
-              neurological events.
-            </p>
-            <div className="grid grid-cols-2 gap-4">
-              {CLINIC_INFO.stats.slice(0, 2).map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <div className="text-2xl font-extrabold text-teal-600 sm:text-3xl dark:text-teal-400">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
-                    {stat.label}
-                  </div>
+      {/* Detailed Introduction & Experience - Centered, No Image */}
+      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-3xl px-5 text-center sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Who We Are"
+            title="A Multidisciplinary Center Dedicated to Lasting Recovery"
+          />
+          <p className="mb-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Founded in 2012, {CLINIC_INFO.fullName} was created to replace rushed, high-volume
+            clinic visits with thoughtful, evidence-based rehabilitation. We believe every patient
+            deserves unhurried time with a senior clinician who listens, measures progress
+            objectively, and adapts care at every stage.
+          </p>
+          <p className="mb-10 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Our team has guided more than 12,000 patients—from weekend runners and post-operative
+            orthopedic patients to individuals rebuilding balance and independence after
+            neurological events.
+          </p>
+          <div className="mx-auto grid max-w-lg grid-cols-2 gap-4">
+            {CLINIC_INFO.stats.slice(0, 2).map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="text-2xl font-extrabold text-teal-600 sm:text-3xl dark:text-teal-400">
+                  {stat.value}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <img
-              src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80"
-              alt="Modern physiotherapy clinic interior and rehabilitation equipment"
-              className="h-80 w-full rounded-3xl object-cover shadow-xl sm:h-[420px]"
-            />
+                <div className="mt-1 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Mission & Vision */}
-      <section className="reveal-section bg-teal-50/60 py-16 sm:py-20 dark:bg-slate-900/60">
+      <section id="mission" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Purpose"
@@ -158,7 +147,7 @@ export function AboutPage() {
       </section>
 
       {/* Detailed Services & Specializations */}
-      <section id="services" className="reveal-section py-16 sm:py-20">
+      <section id="services" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Services & Specializations"
@@ -174,7 +163,7 @@ export function AboutPage() {
       </section>
 
       {/* Treatment Methods & Rehabilitation Approaches */}
-      <section className="reveal-section bg-slate-50 py-16 sm:py-20 dark:bg-slate-900/50">
+      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Clinical Methodology"
@@ -200,7 +189,7 @@ export function AboutPage() {
       </section>
 
       {/* Physiotherapist Profiles & Qualifications */}
-      <section id="team" className="reveal-section py-16 sm:py-20">
+      <section id="team" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Clinical Team"
@@ -216,7 +205,7 @@ export function AboutPage() {
       </section>
 
       {/* Why Patients Choose Us */}
-      <section className="reveal-section bg-slate-50 py-16 sm:py-20 dark:bg-slate-900/50">
+      <section id="why-us" className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="The VitaMove Difference"
@@ -247,7 +236,7 @@ export function AboutPage() {
       </section>
 
       {/* Facilities & Patient Care Approach */}
-      <section className="reveal-section py-16 sm:py-20">
+      <section className="reveal-section bg-white py-16 sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Facilities & Care"
@@ -277,8 +266,8 @@ export function AboutPage() {
             })}
           </div>
 
-          <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-teal-200 bg-teal-50/70 p-6 sm:flex-row sm:items-center dark:border-teal-900/60 dark:bg-teal-950/40">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-900/70 dark:text-teal-300">
+          <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-teal-200 bg-white p-6 sm:flex-row sm:items-center dark:border-teal-900/60 dark:bg-teal-950/40">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-900/70 dark:text-teal-300">
               <HeartHandshake size={24} />
             </span>
             <div>
