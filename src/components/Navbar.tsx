@@ -121,13 +121,13 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          {/* On-click expanding search icon */}
-          <div className="relative flex items-center">
+        <div className="hidden items-center gap-4 md:flex">
+          {/* On-click expanding search icon (floating left so header never shifts) */}
+          <div className="relative flex h-9 w-9 items-center justify-end">
             <div
-              className={`flex items-center overflow-hidden rounded-lg border transition-all duration-250 ease-out ${
+              className={`absolute right-0 flex h-9 items-center overflow-hidden rounded-lg border transition-all duration-250 ease-out ${
                 searchOpen
-                  ? "w-64 border-stone-200 bg-white px-2.5 py-1 dark:border-zinc-800 dark:bg-zinc-900"
+                  ? "w-64 border-stone-200 bg-white px-2.5 dark:border-zinc-800 dark:bg-zinc-900"
                   : "w-9 border-transparent bg-transparent"
               }`}
             >

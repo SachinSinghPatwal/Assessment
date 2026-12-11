@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
-import { ArrowRight, Calendar, CheckCircle2, Search } from "lucide-react";
 import { SEARCHABLE_SECTIONS } from "../../data/clinicData";
 import { AnimatedSearchContainer } from "../ui/AnimatedSearchContainer";
 import { BackgroundBeams } from "../ui/BackgroundBeams";
+import { StreamingText } from "../ui/StreamingText";
 import { generate } from "../../lib/transitions/ui-generation.js";
 
 const PROMPT_SUGGESTIONS = [
@@ -109,23 +109,28 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-white pt-8 pb-16 sm:pt-12 sm:pb-20 dark:bg-zinc-950"
+      className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden bg-white py-16 text-zinc-900 sm:py-20 dark:bg-zinc-950 dark:text-white"
     >
       <BackgroundBeams />
       <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-6 lg:px-8">
-        <h1 className="hero-reveal mb-8 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Restoring Movement,{" "}
-          <span className="text-zinc-600 dark:text-zinc-400">Rebuilding Strength</span>
+        <h1 className="hero-reveal mb-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-white">
+          <StreamingText text="Restoring Movement," />{" "}
+          <span className="text-zinc-600 dark:text-zinc-400">
+            <StreamingText text="Rebuilding Strength" speedMs={85} />
+          </span>
         </h1>
+        <p className="hero-reveal mx-auto mb-7 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
+          14+ years of clinical excellence, 12,000+ patients rehabilitated, and 98% satisfaction
+          through dedicated 1-on-1 physiotherapy care.
+        </p>
 
         {/* Wider, taller Hero Search Bar with bottom-right small Search button */}
-        <div ref={searchBoxRef} className="relative mx-auto mt-4 mb-3 w-full max-w-3xl">
+        <div ref={searchBoxRef} className="relative mx-auto mb-3 w-full max-w-3xl">
           <AnimatedSearchContainer>
             <form
               onSubmit={handleSearchSubmit}
-              className="relative flex min-h-[112px] items-start rounded-2xl border border-stone-200 bg-white p-3.5 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-zinc-400 focus-within:ring-4 focus-within:ring-zinc-900/5 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600"
+              className="relative flex min-h-[140px] items-start rounded-2xl border border-stone-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-zinc-400 focus-within:ring-4 focus-within:ring-zinc-900/5 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600"
             >
-              <Search size={18} className="mt-2.5 ml-2 shrink-0 text-zinc-400" />
               <input
                 type="search"
                 value={query}
@@ -136,7 +141,7 @@ export function HeroSection() {
                   focused ? "Type to search sections..." : typedText || "Search treatments..."
                 }
                 aria-label="Search treatments or sections"
-                className="w-full bg-transparent px-3.5 py-2 pr-14 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
+                className="w-full bg-transparent px-2 py-2 pr-14 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none sm:text-base dark:text-zinc-100"
               />
               <button
                 type="submit"
@@ -195,30 +200,26 @@ export function HeroSection() {
           </ul>
         </div>
 
-        {/* Action & Trust Badges below search bar */}
-        <div className="hero-reveal flex flex-wrap items-center justify-center gap-2.5">
+        {/* Clickable Page Links below search bar (left-aligned) */}
+        <div className="hero-reveal flex flex-wrap items-center justify-start gap-2">
           <Link
             to="/contact?enquiry=appointment"
-            className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-700 active:scale-[0.96]"
+            className="rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
           >
-            <Calendar size={13} />
-            Book an Appointment
+            Book Appointment
           </Link>
           <Link
             to="/about"
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-orange-500 hover:text-orange-600 active:scale-[0.96] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+            className="rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
           >
-            Explore Our Clinic
-            <ArrowRight size={13} />
+            About Clinic
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-            <CheckCircle2 size={13} className="text-orange-600 dark:text-orange-400" />
-            60-Min 1-on-1 Sessions
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-            <CheckCircle2 size={13} className="text-orange-600 dark:text-orange-400" />
-            Same-Week Assessments
-          </span>
+          <Link
+            to="/contact"
+            className="rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
+          >
+            Contact Us
+          </Link>
         </div>
       </div>
     </section>

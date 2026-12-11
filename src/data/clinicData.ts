@@ -258,6 +258,36 @@ export const TESTIMONIALS: Testimonial[] = [
     avatar:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
   },
+  {
+    id: "t4",
+    name: "Daniel Kim",
+    condition: "Marathon Runner Knee Rehab",
+    quote:
+      "The gait analysis pinpointed why my knee kept flaring up at mile 15. Six weeks of targeted hip and quad loading got me across the finish line pain-free.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    id: "t5",
+    name: "Elena Martinez",
+    condition: "Post-Stroke Balance Recovery",
+    quote:
+      "Dr. Nair’s patience and structured balance drills helped me walk independently again. Every session felt encouraging and measurable.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    id: "t6",
+    name: "Liam O’Connor",
+    condition: "Cervical Disc & Posture Care",
+    quote:
+      "Months of desk-related neck stiffness vanished after four weeks of manual mobilization and ergonomic coaching. Truly life-changing care.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80",
+  },
 ];
 
 export const WHY_CHOOSE_US: WhyChooseItem[] = [
