@@ -13,7 +13,7 @@ export function StatsGrid({ stats, columns = 4 }: StatsGridProps) {
           key={stat.label}
           className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
-          <div className="mb-1 text-3xl font-extrabold text-teal-600 dark:text-teal-400">
+          <div className="mb-1 text-3xl font-extrabold text-orange-600 dark:text-orange-400">
             {stat.value}
           </div>
           <div className="text-sm font-medium text-slate-600 dark:text-slate-400">{stat.label}</div>

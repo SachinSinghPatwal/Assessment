@@ -43,7 +43,7 @@ export function Navbar() {
           className="inline-flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white"
         >
           <span
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-sm"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white shadow-xs"
             aria-hidden="true"
           >
             <Activity size={20} />
@@ -102,8 +102,8 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `relative py-1 text-sm font-semibold transition-colors ${
                       isActive
-                        ? "text-teal-700 dark:text-teal-400"
-                        : "text-slate-600 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+                        ? "text-orange-600 dark:text-orange-400"
+                        : "text-zinc-600 hover:text-orange-600 dark:text-zinc-300 dark:hover:text-orange-400"
                     }`
                   }
                 >
@@ -111,7 +111,7 @@ export function Navbar() {
                     <>
                       {item.label}
                       {isActive && (
-                        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-orange-600 dark:bg-orange-400" />
                       )}
                     </>
                   )}
@@ -133,7 +133,7 @@ export function Navbar() {
 
           <Link
             to="/contact?enquiry=appointment"
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:bg-teal-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-orange-700"
           >
             <Calendar size={15} />
             Book Appointment
