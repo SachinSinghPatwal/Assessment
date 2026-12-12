@@ -224,8 +224,8 @@ export function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="bg-white px-5 pt-3 pb-5 md:hidden dark:bg-zinc-950">
-          <ul className="flex flex-col gap-2">
+        <div className="absolute top-full right-5 z-50 mt-2 w-56 rounded-xl border border-stone-200 bg-white p-2 shadow-xl sm:right-6 md:hidden dark:border-zinc-800 dark:bg-zinc-950">
+          <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
