@@ -286,7 +286,37 @@ export const TESTIMONIALS: Testimonial[] = [
       "Months of desk-related neck stiffness vanished after four weeks of manual mobilization and ergonomic coaching. Truly life-changing care.",
     rating: 5,
     avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80",
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=96&q=75",
+  },
+  {
+    id: "t7",
+    name: "Sophia Patel",
+    condition: "Plantar Fasciitis",
+    quote:
+      "I could barely walk without heel pain every morning. Within six weeks of targeted foot strengthening and shockwave therapy, I was back to daily walks.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&q=75",
+  },
+  {
+    id: "t8",
+    name: "Daniel Kim",
+    condition: "Shoulder Impingement",
+    quote:
+      "My overhead press and swimming strokes were limited for months. The progressive scapular stability program restored full, pain-free range of motion.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&q=75",
+  },
+  {
+    id: "t9",
+    name: "Claire Bennett",
+    condition: "Post-Partum Pelvic Rehab",
+    quote:
+      "Thoughtful, evidence-based guidance that helped me rebuild core strength safely. Every session felt supportive and tailored to my recovery pace.",
+    rating: 5,
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&q=75",
   },
 ];
 

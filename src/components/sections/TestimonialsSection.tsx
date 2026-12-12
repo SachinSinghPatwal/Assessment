@@ -1,22 +1,11 @@
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { TESTIMONIALS } from "../../data/clinicData";
 
 export function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
-  };
-
-  const renderCard = (item: (typeof TESTIMONIALS)[number]) => (
+  const renderCard = (item: (typeof TESTIMONIALS)[number], keyPrefix: string) => (
     <article
-      key={item.id}
-      className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:p-7 dark:border-zinc-800 dark:bg-zinc-900"
+      key={`${keyPrefix}-${item.id}`}
+      className="flex w-[320px] shrink-0 flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:w-[360px] sm:p-7 dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div>
         <div className="mb-4 flex items-center justify-between">
@@ -35,8 +24,11 @@ export function TestimonialsSection() {
         <img
           src={item.avatar}
           alt={item.name}
+          width={44}
+          height={44}
           className="h-11 w-11 rounded-full object-cover"
           loading="lazy"
+          decoding="async"
         />
         <div>
           <strong className="block text-sm font-bold text-zinc-900 dark:text-white">
@@ -53,34 +45,17 @@ export function TestimonialsSection() {
   return (
     <section id="testimonials" className="reveal-section bg-white py-16 sm:py-20 dark:bg-zinc-950">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        {/* Desktop & Tablet static grid */}
-        <div className="hidden gap-6 md:grid md:grid-cols-3">
-          {TESTIMONIALS.slice(0, 3).map((item) => renderCard(item))}
-        </div>
-
-        {/* Mobile-only single card with Prev/Next buttons */}
-        <div className="md:hidden">
-          {renderCard(TESTIMONIALS[activeIndex])}
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous testimonial"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-zinc-700 transition hover:border-zinc-400 active:scale-[0.96] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              {activeIndex + 1} / {TESTIMONIALS.length}
-            </span>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next testimonial"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-zinc-700 transition hover:border-zinc-400 active:scale-[0.96] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-            >
-              <ChevronRight size={18} />
-            </button>
+        <div
+          className="relative overflow-hidden py-2"
+          style={{
+            maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          }}
+        >
+          <div className="animate-marquee-scroll flex gap-6">
+            {TESTIMONIALS.map((item) => renderCard(item, "a"))}
+            {TESTIMONIALS.map((item) => renderCard(item, "b"))}
           </div>
         </div>
       </div>
